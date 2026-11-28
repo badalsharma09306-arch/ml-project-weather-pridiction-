@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Forest Regression Results | Weather Prediction System</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .report-wrap { max-width: 1000px; margin: 36px auto; padding: 0 20px 60px; }
+    .report-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .report-section { margin-bottom: 24px; }
+    .report-section h2 { font-size: 1.2rem; color: #07598e; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 12px; }
+    .kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .kpi-card span { display: block; font-size: 0.78rem; text-transform: uppercase; color: #64748b; font-weight: 700; }
+    .kpi-card strong { font-size: 1.35rem; color: #0b74b8; }
+    .code-pre { background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-family: Consolas, monospace; font-size: 0.84rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="8" fill="#e0f2fe" />
+            <text x="20" y="26" text-anchor="middle" fill="#07598e" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">BS</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Weather Prediction Project</span>
+          <span class="brand-author">Badal Sharma Project</span>
+        </div>
+      </a>
+      <a href="../index.html" class="btn btn-outline" style="background:#fff;">← Back to Project Website</a>
+    </div>
+  </header>
+
+  <main class="report-wrap">
+    <div class="report-top">
+      <div>
+        <span class="phase-pill">Model Evaluation Report</span>
+        <h1 style="font-size: 1.9rem; margin-top: 6px;">Random Forest Regression — Temperature Prediction Results</h1>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <!-- Final Test Results -->
+    <section class="card report-section">
+      <h2>Final Testing &amp; Training Performance</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Testing MAE</span><strong>1.3064</strong></div>
+        <div class="kpi-card"><span>Testing MSE</span><strong>10.1000</strong></div>
+        <div class="kpi-card"><span>Testing RMSE</span><strong>3.1780</strong></div>
+        <div class="kpi-card"><span>Testing R² Score</span><strong>0.8137</strong></div>
+        <div class="kpi-card"><span>Best CV RMSE</span><strong>0.2438</strong></div>
+      </div>
+      <div class="kpi-grid" style="margin-top: 14px;">
+        <div class="kpi-card"><span>Training MAE</span><strong>0.0501</strong></div>
+        <div class="kpi-card"><span>Training MSE</span><strong>0.0060</strong></div>
+        <div class="kpi-card"><span>Training RMSE</span><strong>0.0772</strong></div>
+        <div class="kpi-card"><span>Training R² Score</span><strong>0.9999</strong></div>
+      </div>
+    </section>
+
+    <!-- Dataset & Split Info -->
+    <section class="card report-section">
+      <h2>Dataset Information &amp; Preprocessing</h2>
+      <ul class="clean-list">
+        <li><strong>Original Shape:</strong> (54,801, 14) → <strong>Cleaned Shape:</strong> (54,800, 14) (1 missing target row removed, 0 duplicates)</li>
+        <li><strong>Target Variable:</strong> <code>temperature_2m (°C)</code> (Mean: 24.47 °C, Std: 8.06 °C, Min: 2.10 °C, Max: 46.10 °C)</li>
+        <li><strong>Total Engineered Features:</strong> 24 (including cyclical <code>Hour_Sin/Cos</code>, <code>Month_Sin/Cos</code>, <code>Day_Sin/Cos</code>)</li>
+        <li><strong>Train / Test Split:</strong> Training Samples: 43,840 | Testing Samples: 10,960</li>
+      </ul>
+    </section>
+
+    <!-- Hyperparameter Tuning -->
+    <section class="card report-section">
+      <h2>Hyperparameter Tuning (5-Fold Cross Validation • 12 Experiments)</h2>
+      <p style="margin-bottom: 12px;">
+        <strong>Best Hyperparameters:</strong>
+        <code>{'model__max_depth': 15, 'model__min_samples_leaf': 2, 'model__min_samples_split': 2, 'model__n_estimators': 300}</code>
+      </p>
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Experiment</th>
+              <th>N Estimators</th>
+              <th>Max Depth</th>
+              <th>Min Split</th>
+              <th>Min Leaf</th>
+              <th>Train RMSE</th>
+              <th>CV RMSE</th>
+              <th>Rank</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>RF_11 (Best)</strong></td><td>300</td><td>15</td><td>2</td><td>2</td><td>0.085186</td><td><strong>0.243781</strong></td><td><strong>1</strong></td></tr>
+            <tr><td>RF_09</td><td>100</td><td>None</td><td>2</td><td>1</td><td>0.071712</td><td>0.244274</td><td>2</td></tr>
+            <tr><td>RF_10</td><td>200</td><td>None</td><td>5</td><td>2</td><td>0.087969</td><td>0.244518</td><td>3</td></tr>
+            <tr><td>RF_12</td><td>300</td><td>None</td><td>5</td><td>5</td><td>0.132767</td><td>0.259457</td><td>4</td></tr>
+            <tr><td>RF_08</td><td>200</td><td>10</td><td>5</td><td>2</td><td>0.182689</td><td>0.290482</td><td>5</td></tr>
+            <tr><td>RF_07</td><td>200</td><td>10</td><td>2</td><td>1</td><td>0.181060</td><td>0.290563</td><td>6</td></tr>
+            <tr><td>RF_04</td><td>100</td><td>10</td><td>5</td><td>2</td><td>0.183986</td><td>0.291095</td><td>7</td></tr>
+            <tr><td>RF_03</td><td>100</td><td>10</td><td>2</td><td>1</td><td>0.182353</td><td>0.291125</td><td>8</td></tr>
+            <tr><td>RF_05</td><td>200</td><td>5</td><td>2</td><td>1</td><td>0.834148</td><td>0.914101</td><td>9</td></tr>
+            <tr><td>RF_06</td><td>200</td><td>5</td><td>5</td><td>2</td><td>0.834148</td><td>0.914101</td><td>9</td></tr>
+            <tr><td>RF_01</td><td>100</td><td>5</td><td>2</td><td>1</td><td>0.837161</td><td>0.916217</td><td>11</td></tr>
+            <tr><td>RF_02</td><td>100</td><td>5</td><td>5</td><td>2</td><td>0.837161</td><td>0.916217</td><td>11</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Feature Importance -->
+    <section class="card report-section">
+      <h2>Top Feature Importances (Random Forest)</h2>
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Feature</th>
+              <th>Importance Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>num__apparent_temperature (°C)</code></td><td>0.861745</td></tr>
+            <tr><td>2</td><td><code>num__vapour_pressure_deficit (kPa)</code></td><td>0.135994</td></tr>
+            <tr><td>3</td><td><code>num__wind_speed_10m (km/h)</code></td><td>0.001577</td></tr>
+            <tr><td>4</td><td><code>num__wind_gusts_10m (km/h)</code></td><td>0.000169</td></tr>
+            <tr><td>5</td><td><code>num__pressure_msl (hPa)</code></td><td>0.000100</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Visualization Analysis & Conclusion -->
+    <section class="card report-section">
+      <h2>Visualization Analysis &amp; Conclusion</h2>
+      <p style="color: var(--text-muted); margin-bottom: 10px;">
+        The tuned Random Forest Regressor achieved a test MAE of <strong>1.306366 °C</strong>, MSE of <strong>10.099970</strong>, RMSE of <strong>3.178045 °C</strong>, and R² of <strong>0.813707 (81.37%)</strong>, explaining about 81.37% of the variance in test-set temperature values.
+      </p>
+      <p style="color: var(--text-muted);">
+        Comparing training R² (0.999912) with test R² (0.813707) indicates a generalization gap and possible overfitting, and the flat prediction segment near 25 °C in the sequence/scatter plots should be checked alongside Linear Regression, KNN, and Decision Tree on the same test split.
+      </p>
+    </section>
+
+    <!-- Export Summary -->
+    <section class="card report-section">
+      <h2>Exported Summary</h2>
+      <pre class="code-pre">File Name: Random_Forest_Complete_Weather_Project.csv (43,933.83 KB)
+Total Sections: 21 | Total CSV Records: 176,501 | Total CSV Columns: 90
+Final Test Results -> MAE: 1.3064 | MSE: 10.1 | RMSE: 3.178 | R2 Score: 0.8137</pre>
+    </section>
+  </main>
+</body>
+</html>

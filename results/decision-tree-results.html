@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decision Tree Regression Results | Weather Prediction System</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .report-wrap { max-width: 1000px; margin: 36px auto; padding: 0 20px 60px; }
+    .report-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .report-section { margin-bottom: 24px; }
+    .report-section h2 { font-size: 1.2rem; color: #07598e; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 12px; }
+    .kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .kpi-card span { display: block; font-size: 0.78rem; text-transform: uppercase; color: #64748b; font-weight: 700; }
+    .kpi-card strong { font-size: 1.35rem; color: #0b74b8; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="8" fill="#e0f2fe" />
+            <text x="20" y="26" text-anchor="middle" fill="#07598e" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">BS</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Weather Prediction Project</span>
+          <span class="brand-author">Badal Sharma Project</span>
+        </div>
+      </a>
+      <a href="../index.html" class="btn btn-outline" style="background:#fff;">← Back to Project Website</a>
+    </div>
+  </header>
+
+  <main class="report-wrap">
+    <div class="report-top">
+      <div>
+        <span class="phase-pill">Model Analysis &amp; Results</span>
+        <h1 style="font-size: 1.9rem; margin-top: 6px;">Decision Tree Regression — Model Analysis and Results</h1>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <!-- 1. Final Performance -->
+    <section class="card report-section">
+      <h2>1. Final Model Performance (Test vs. Training)</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Test MAE</span><strong>1.3831 °C</strong></div>
+        <div class="kpi-card"><span>Test MSE</span><strong>10.1834</strong></div>
+        <div class="kpi-card"><span>Test RMSE</span><strong>3.1911 °C</strong></div>
+        <div class="kpi-card"><span>Test R² Score</span><strong>0.8122 (81.22%)</strong></div>
+        <div class="kpi-card"><span>Best CV RMSE</span><strong>0.3974</strong></div>
+      </div>
+      <div class="table-responsive" style="margin-top: 16px;">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>Test Value</th>
+              <th>Training Value</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>MAE</strong></td><td>1.3831 °C</td><td>0.1071 °C</td><td>Average absolute prediction error</td></tr>
+            <tr><td><strong>MSE</strong></td><td>10.1834</td><td>0.0222</td><td>Average squared prediction error</td></tr>
+            <tr><td><strong>RMSE</strong></td><td>3.1911 °C</td><td>0.1489 °C</td><td>Typical error magnitude, penalizes larger errors</td></tr>
+            <tr><td><strong>R² Score</strong></td><td>0.8122</td><td>0.9997</td><td>Proportion of target variance explained</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Dataset & Setup -->
+    <section class="card report-section">
+      <h2>2. Dataset, Feature Engineering &amp; Setup</h2>
+      <ul class="clean-list">
+        <li><strong>Dataset Shape:</strong> Original (54,801 × 14) → Cleaned (54,800 × 14) (1 missing target row removed, 0 duplicates).</li>
+        <li><strong>Target Variable:</strong> <code>temperature_2m (°C)</code></li>
+        <li><strong>Engineered Features (24 total):</strong> Calendar features (<code>Year</code>, <code>Month</code>, <code>Day</code>, <code>DayOfWeek</code>, <code>DayOfYear</code>, <code>Hour</code>) + cyclical encodings (<code>Hour_Sin/Cos</code>, <code>Month_Sin/Cos</code>, <code>Day_Sin/Cos</code>).</li>
+        <li><strong>Train / Test Split:</strong> Training Samples: <strong>43,840</strong> | Testing Samples: <strong>10,960</strong></li>
+      </ul>
+    </section>
+
+    <!-- 3. Hyperparameter Tuning -->
+    <section class="card report-section">
+      <h2>3. Hyperparameter Tuning (5-Fold CV • 12 Experiments / 60 Fits)</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>max_depth</span><strong>15</strong></div>
+        <div class="kpi-card"><span>min_samples_leaf</span><strong>5</strong></div>
+        <div class="kpi-card"><span>min_samples_split</span><strong>5</strong></div>
+        <div class="kpi-card"><span>Best CV RMSE</span><strong>0.3974497</strong></div>
+      </div>
+    </section>
+
+    <!-- 4. Feature Importance -->
+    <section class="card report-section">
+      <h2>4. Top Feature Importances (Decision Tree)</h2>
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Feature</th>
+              <th>Importance Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>apparent_temperature (°C)</code></td><td>0.859325 (85.93%)</td></tr>
+            <tr><td>2</td><td><code>vapour_pressure_deficit (kPa)</code></td><td>0.138568 (13.86%)</td></tr>
+            <tr><td>3</td><td><code>wind_speed_10m (km/h)</code></td><td>0.001633</td></tr>
+            <tr><td>4</td><td><code>pressure_msl (hPa)</code></td><td>0.000120</td></tr>
+            <tr><td>5</td><td><code>wind_gusts_10m (km/h)</code></td><td>0.000104</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Conclusion -->
+    <section class="card report-section">
+      <h2>5. Visualization Analysis &amp; Conclusion</h2>
+      <p style="color: var(--text-muted); margin-bottom: 10px;">
+        The tuned Decision Tree Regressor achieved a test MAE of <strong>1.3831 °C</strong>, RMSE of <strong>3.1911 °C</strong>, and R² of <strong>0.8122</strong>, explaining approximately 81.22% of the variation in the test-set temperature values.
+      </p>
+      <p style="color: var(--text-muted);">
+        Comparing training R² (0.9997) with test R² (0.8122) shows a generalization gap and possible overfitting, and the horizontal band near 25 °C in the actual-vs-predicted plot should be checked alongside other regression models on the same test split.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

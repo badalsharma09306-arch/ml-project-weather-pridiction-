@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
+  <rect width="640" height="360" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="24" y="24" width="592" height="48" rx="8" fill="#0277bd"/>
+  <text x="44" y="54" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600">Weather Dataset Preview (CSV / Tabular Placeholder)</text>
+
+  <!-- Table Header -->
+  <rect x="24" y="88" width="592" height="38" rx="6" fill="#e0f2fe"/>
+  <text x="40" y="112" fill="#0369a1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Temp (°C)</text>
+  <text x="135" y="112" fill="#0369a1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Humidity (%)</text>
+  <text x="240" y="112" fill="#0369a1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Wind (km/h)</text>
+  <text x="345" y="112" fill="#0369a1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Precip (mm)</text>
+  <text x="445" y="112" fill="#0369a1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Cloud (%)</text>
+  <text x="530" y="112" fill="#0369a1" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700">Pressure</text>
+
+  <!-- Placeholder Rows -->
+  <g fill="#ffffff" stroke="#e2e8f0">
+    <rect x="24" y="134" width="592" height="36" rx="4"/>
+    <rect x="24" y="178" width="592" height="36" rx="4"/>
+    <rect x="24" y="222" width="592" height="36" rx="4"/>
+    <rect x="24" y="266" width="592" height="36" rx="4"/>
+  </g>
+
+  <g fill="#64748b" font-family="Consolas, monospace" font-size="12">
+    <text x="44" y="157">--.-</text><text x="145" y="157">--</text><text x="250" y="157">--.-</text><text x="355" y="157">--.-</text><text x="455" y="157">--</text><text x="535" y="157">----</text>
+    <text x="44" y="201">--.-</text><text x="145" y="201">--</text><text x="250" y="201">--.-</text><text x="355" y="201">--.-</text><text x="455" y="201">--</text><text x="535" y="201">----</text>
+    <text x="44" y="245">--.-</text><text x="145" y="245">--</text><text x="250" y="245">--.-</text><text x="355" y="245">--.-</text><text x="455" y="245">--</text><text x="535" y="245">----</text>
+    <text x="44" y="289">--.-</text><text x="145" y="289">--</text><text x="250" y="289">--.-</text><text x="355" y="289">--.-</text><text x="455" y="289">--</text><text x="535" y="289">----</text>
+  </g>
+
+  <text x="320" y="334" text-anchor="middle" fill="#475569" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600">Replace assets/dataset-preview.svg with your dataset screenshot</text>
+</svg>

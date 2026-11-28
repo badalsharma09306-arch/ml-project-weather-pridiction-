@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KNN Regression Results | Weather Prediction System</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .report-wrap { max-width: 1000px; margin: 36px auto; padding: 0 20px 60px; }
+    .report-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .report-section { margin-bottom: 24px; }
+    .report-section h2 { font-size: 1.2rem; color: #07598e; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 12px; }
+    .kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; }
+    .kpi-card span { display: block; font-size: 0.78rem; text-transform: uppercase; color: #64748b; font-weight: 700; }
+    .kpi-card strong { font-size: 1.2rem; color: #0b74b8; }
+    .pending-note { background: #fffbeb; border-left: 4px solid #d97706; padding: 12px 16px; border-radius: 0 8px 8px 0; color: #78350f; margin-top: 12px; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="8" fill="#e0f2fe" />
+            <text x="20" y="26" text-anchor="middle" fill="#07598e" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700">BS</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Weather Prediction Project</span>
+          <span class="brand-author">Badal Sharma Project</span>
+        </div>
+      </a>
+      <a href="../index.html" class="btn btn-outline" style="background:#fff;">← Back to Project Website</a>
+    </div>
+  </header>
+
+  <main class="report-wrap">
+    <div class="report-top">
+      <div>
+        <span class="phase-pill">Model Execution Report</span>
+        <h1 style="font-size: 1.9rem; margin-top: 6px;">K-Nearest Neighbors (KNN) Regression — Results &amp; Analysis</h1>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+
+    <!-- 1. Dataset Loading & Cleaning -->
+    <section class="card report-section">
+      <h2>1. Dataset Loading &amp; Cleaning</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Dataset File</span><strong style="font-size:0.95rem;">open-meteo-28.65N77.27E231m.csv</strong></div>
+        <div class="kpi-card"><span>Original Shape</span><strong>54,801 × 14</strong></div>
+        <div class="kpi-card"><span>Cleaned Rows</span><strong>54,800</strong></div>
+        <div class="kpi-card"><span>Final Features</span><strong>23</strong></div>
+        <div class="kpi-card"><span>Target Variable</span><strong>temperature_2m (°C)</strong></div>
+      </div>
+      <ul class="clean-list" style="margin-top: 14px;">
+        <li><strong>Header Row:</strong> Detected on row 3.</li>
+        <li><strong>Cleaning:</strong> 0 duplicate rows removed; 1 row removed due to missing target; infinite values replaced with missing values.</li>
+        <li><strong>Feature Engineering:</strong> Converted <code>time</code> into calendar features and cyclical encodings (<code>Hour_Sin/Cos</code>, <code>Month_Sin/Cos</code>, <code>Day_Sin/Cos</code>). Removed <code>apparent_temperature (°C)</code> to reduce target leakage.</li>
+      </ul>
+    </section>
+
+    <!-- 2. Exploratory Data Analysis -->
+    <section class="card report-section">
+      <h2>2. Exploratory Data Analysis (Temperature Statistics)</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Count</span><strong>54,800</strong></div>
+        <div class="kpi-card"><span>Mean</span><strong>24.47 °C</strong></div>
+        <div class="kpi-card"><span>Std. Dev</span><strong>8.06 °C</strong></div>
+        <div class="kpi-card"><span>Min / Max</span><strong>2.1 / 46.1 °C</strong></div>
+        <div class="kpi-card"><span>Median (50%)</span><strong>26.0 °C</strong></div>
+      </div>
+    </section>
+
+    <!-- 3. Train-Test Split & Preprocessing -->
+    <section class="card report-section">
+      <h2>3. Train-Test Split &amp; Data Preprocessing</h2>
+      <ul class="clean-list">
+        <li><strong>Chronological Split (80:20):</strong> Training Set: <strong>43,840</strong> samples | Testing Set: <strong>10,960</strong> samples.</li>
+        <li><strong>Numeric Preprocessing (21 features):</strong> Median imputation followed by <code>StandardScaler</code>.</li>
+        <li><strong>Categorical Preprocessing (2 features):</strong> Most-frequent imputation followed by <code>OneHotEncoder</code>.</li>
+      </ul>
+    </section>
+
+    <!-- 4. KNN Regression & Hyperparameter Tuning -->
+    <section class="card report-section">
+      <h2>4. KNN Regression &amp; Hyperparameter Tuning</h2>
+      <div class="table-responsive">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Tuning Item</th>
+              <th>Observed Configuration</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>K Values Tested</strong></td><td>3, 5, 7, 9, 11, 15, 20</td></tr>
+            <tr><td><strong>Parameter Combinations</strong></td><td>84</td></tr>
+            <tr><td><strong>Cross-Validation Method</strong></td><td>TimeSeriesSplit (5 folds)</td></tr>
+            <tr><td><strong>Total Model Fits</strong></td><td>420 fits</td></tr>
+            <tr><td><strong>Last Console Status</strong></td><td><code>Fitting 5 folds for each of 84 candidates, totalling 420 fits</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Final Evaluation Status -->
+    <section class="card report-section">
+      <h2>5. Final Model Results</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Test MAE</span><strong>1.5260</strong></div>
+        <div class="kpi-card"><span>Test MSE</span><strong>Pending</strong></div>
+        <div class="kpi-card"><span>Test RMSE</span><strong>1.9854</strong></div>
+        <div class="kpi-card"><span>Test R² Score</span><strong>0.9290 (92.90%)</strong></div>
+      </div>
+      <div class="pending-note">
+        <strong>Note:</strong> Displaying the recorded KNN metrics (MAE: 1.5260, RMSE: 1.9854, R²: 0.9290). MSE can be added once recorded from the final run.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

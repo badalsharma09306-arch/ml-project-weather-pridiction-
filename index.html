@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Weather Prediction System - Machine Learning Project Portfolio comparing Linear Regression, KNN, Decision Tree, and Random Forest Regression." />
+  <title>Weather Prediction Project | Machine Learning Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       TOP NAVIGATION BAR (Blue Academic Header)
+       ===================================================================== -->
+  <header class="navbar" id="top-navbar">
+    <div class="nav-container">
+      <!-- Left: Badal Sharma Logo + Project Title (Click to return Home) -->
+      <a href="#home" class="nav-brand" id="nav-home-link" aria-label="Go to Badal Sharma Weather Prediction Project Home">
+        <div class="brand-logo" title="Badal Sharma">
+          <!-- Custom BS Monogram Logo -->
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="8" fill="#e0f2fe" />
+            <text x="20" y="26" text-anchor="middle" fill="#07598e" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="700" letter-spacing="0.5">BS</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Weather Prediction Project</span>
+          <span class="brand-author">Badal Sharma Project</span>
+        </div>
+      </a>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Right: Highlighted Member Page Buttons & Contact -->
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <button type="button" class="nav-btn nav-partner-btn" data-target="partner-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Member 1
+        </button>
+        <button type="button" class="nav-btn nav-partner-btn" data-target="partner-2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Member 2
+        </button>
+        <button type="button" class="nav-btn nav-partner-btn" data-target="partner-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Member 3
+        </button>
+        <button type="button" class="nav-btn nav-partner-btn" data-target="partner-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          Member 4
+        </button>
+        <a href="#contact" class="nav-btn nav-contact-btn" id="nav-contact-link">
+          Contact
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN PROJECT PAGE VIEW
+       ===================================================================== -->
+  <main id="main-view" class="page-view active">
+
+    <!-- 1. HERO & PROJECT OVERVIEW SECTION -->
+    <section class="section hero-section" id="home">
+      <div class="container">
+        <h1 class="main-heading">WEATHER PREDICTION SYSTEM</h1>
+
+        <div class="hero-grid">
+          <!-- Left: Project Image (Replace src with your own image later) -->
+          <div class="hero-image-card">
+            <img src="assets/weather-hero.svg" alt="Weather Prediction System Machine Learning Visualization" class="hero-image" />
+          </div>
+
+          <!-- Right: Project Overview -->
+          <div class="overview-card">
+            <div class="overview-divider"></div>
+            <h2 class="overview-heading">Project Overview</h2>
+            <div class="overview-divider"></div>
+
+            <div class="overview-content">
+              <p>
+                Our project focuses on developing a <strong>Machine Learning-based Weather Prediction System</strong> that predicts temperature using historical weather data.
+              </p>
+              <p>
+                The objective of this project is to analyze weather-related parameters and build predictive models that can estimate temperature accurately.
+              </p>
+              <p>We implemented and compared four different Machine Learning Regression Algorithms:</p>
+              <ol class="algorithm-list">
+                <li><strong>Linear Regression</strong></li>
+                <li><strong>K-Nearest Neighbors (KNN) Regression</strong></li>
+                <li><strong>Decision Tree Regression</strong></li>
+                <li><strong>Random Forest Regression</strong></li>
+              </ol>
+              <p>
+                The models are trained and evaluated using a weather dataset containing parameters such as <strong>temperature, humidity, wind speed, precipitation, cloud cover, and atmospheric pressure</strong>.
+              </p>
+              <p>
+                We also performed <strong>Hyperparameter Tuning</strong> to improve model performance and identify the most suitable algorithm for temperature prediction.
+              </p>
+              <p>
+                The performance of the models is compared using evaluation metrics such as <strong>MAE, MSE, RMSE, and R² Score</strong>.
+              </p>
+              <p class="overview-goal">
+                The final objective is to identify the best-performing model for accurate temperature prediction.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DATASET USED SECTION -->
+    <section class="section alt-bg" id="dataset">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">DATASET USED</h2>
+          <p class="section-subtitle">Historical meteorological parameters used for model training and evaluation</p>
+        </div>
+
+        <div class="dataset-grid">
+          <!-- Left: Dataset Details -->
+          <div class="dataset-info card">
+            <h3>Dataset Description</h3>
+            <p>
+              <!-- TODO: Replace with your exact dataset source description -->
+              The dataset consists of historical weather observations collected for temperature forecasting. It includes multiple meteorological attributes that influence surface temperature, enabling supervised regression modeling after cleaning, normalization, and train-test splitting.
+            </p>
+
+            <!-- Rows & Columns -->
+            <div class="dataset-stats">
+              <div class="stat-box">
+                <span class="stat-label">Total Rows</span>
+                <span class="stat-value" id="dataset-rows">54,800</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Total Columns</span>
+                <span class="stat-value" id="dataset-cols">14</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Target Variable</span>
+                <span class="stat-value">Temperature (°C)</span>
+              </div>
+            </div>
+
+            <!-- Features Used -->
+            <div class="features-block">
+              <h4>Features Used in the Project</h4>
+              <div class="feature-tags">
+                <span class="tag">Temperature</span>
+                <span class="tag">Humidity</span>
+                <span class="tag">Wind Speed</span>
+                <span class="tag">Precipitation</span>
+                <span class="tag">Cloud Cover</span>
+                <span class="tag">Atmospheric Pressure</span>
+              </div>
+            </div>
+
+            <!-- Dataset Download & Source Links -->
+            <div class="dataset-actions">
+              <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                <a href="dataset/open-meteo-28.65N77.27E231m.zip" download="open-meteo-28.65N77.27E231m.zip" class="btn btn-primary" id="dataset-link-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Download Dataset (open-meteo-28.65N77.27E231m.zip)
+                </a>
+                <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                    <polyline points="15 3 21 3 21 9" />
+                    <line x1="10" y1="14" x2="21" y2="3" />
+                  </svg>
+                  Historical Weather API | Open-Meteo.com
+                </a>
+              </div>
+              <p class="image-caption" style="text-align: left; margin-top: 10px;">
+                File: <code>dataset/open-meteo-28.65N77.27E231m.zip</code> (contains <code>open-meteo-28.65N77.27E231m.csv</code>) • Source: <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener noreferrer" class="inline-link">Open-Meteo Historical Weather API</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Dataset Preview Image -->
+          <div class="dataset-preview card">
+            <h3 class="dataset-preview-title">Dataset Overview</h3>
+            <img src="assets/dataset-preview.jpg" alt="Historical Weather Dataset Preview (Open-Meteo)" class="dataset-img" />
+            <p class="image-caption">Historical Weather Dataset Sample (54,800 Rows × 14 Columns)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MACHINE LEARNING MODELS SECTION -->
+    <section class="section" id="models">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Machine Learning Models</h2>
+          <p class="section-subtitle">Four regression algorithms implemented, tuned, and evaluated on the weather dataset</p>
+        </div>
+
+        <div class="models-grid">
+          <!-- Model Card 1: Linear Regression -->
+          <article class="model-card">
+            <div class="model-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="20" x2="21" y2="20" />
+                <line x1="3" y1="4" x2="3" y2="20" />
+                <line x1="5" y1="17" x2="19" y2="6" />
+                <circle cx="8" cy="14" r="1.5" fill="currentColor" />
+                <circle cx="13" cy="11" r="1.5" fill="currentColor" />
+                <circle cx="17" cy="8" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="model-body">
+              <h3>Linear Regression</h3>
+              <p>Models a linear relationship between input weather features and target temperature by minimizing residual sum of squares.</p>
+              <div class="metrics-mini" data-model-card="linear">
+                <span>MAE: <strong>Pending</strong></span>
+                <span>RMSE: <strong>Pending</strong></span>
+                <span>R²: <strong>Pending</strong></span>
+              </div>
+              <button type="button" class="btn btn-outline view-results-btn" data-model="linear">
+                View Results →
+              </button>
+            </div>
+          </article>
+
+          <!-- Model Card 2: KNN Regression -->
+          <article class="model-card">
+            <div class="model-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
+                <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+                <circle cx="8" cy="9" r="1.5" />
+                <circle cx="16" cy="9" r="1.5" />
+                <circle cx="15" cy="16" r="1.5" />
+              </svg>
+            </div>
+            <div class="model-body">
+              <h3>KNN Regression</h3>
+              <p>Non-parametric algorithm that predicts temperature by averaging the target values of the K nearest weather data points.</p>
+              <div class="metrics-mini" data-model-card="knn">
+                <span>MAE: <strong>Pending</strong></span>
+                <span>RMSE: <strong>Pending</strong></span>
+                <span>R²: <strong>Pending</strong></span>
+              </div>
+              <button type="button" class="btn btn-outline view-results-btn" data-model="knn">
+                View Results →
+              </button>
+            </div>
+          </article>
+
+          <!-- Model Card 3: Decision Tree Regression -->
+          <article class="model-card">
+            <div class="model-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="3" width="6" height="4" rx="1" />
+                <rect x="3" y="15" width="6" height="4" rx="1" />
+                <rect x="15" y="15" width="6" height="4" rx="1" />
+                <path d="M12 7v4M6 15v-4h12v4" />
+              </svg>
+            </div>
+            <div class="model-body">
+              <h3>Decision Tree Regression</h3>
+              <p>Splits weather features into hierarchical decision rules to capture non-linear relationships in temperature patterns.</p>
+              <div class="metrics-mini" data-model-card="decision_tree">
+                <span>MAE: <strong>Pending</strong></span>
+                <span>RMSE: <strong>Pending</strong></span>
+                <span>R²: <strong>Pending</strong></span>
+              </div>
+              <button type="button" class="btn btn-outline view-results-btn" data-model="decision_tree">
+                View Results →
+              </button>
+            </div>
+          </article>
+
+          <!-- Model Card 4: Random Forest Regression -->
+          <article class="model-card">
+            <div class="model-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l4 7H8l4-7z" />
+                <path d="M6 12l4 7H2l4-7z" />
+                <path d="M18 12l4 7h-8l4-7z" />
+                <line x1="12" y1="10" x2="12" y2="14" />
+              </svg>
+            </div>
+            <div class="model-body">
+              <h3>Random Forest Regression</h3>
+              <p>Ensemble learning method combining multiple decision trees to reduce overfitting and improve temperature prediction stability.</p>
+              <div class="metrics-mini" data-model-card="random_forest">
+                <span>MAE: <strong>Pending</strong></span>
+                <span>RMSE: <strong>Pending</strong></span>
+                <span>R²: <strong>Pending</strong></span>
+              </div>
+              <button type="button" class="btn btn-outline view-results-btn" data-model="random_forest">
+                View Results →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MODEL COMPARISON SECTION (Table + Vanilla JS Canvas Chart) -->
+    <section class="section alt-bg" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Model Performance Comparison</h2>
+          <p class="section-subtitle">Side-by-side evaluation across MAE, MSE, RMSE, and R² Score</p>
+        </div>
+
+        <div class="comparison-layout">
+          <!-- Comparison Table -->
+          <div class="table-card card">
+            <h3>Evaluation Metrics Table</h3>
+            <div class="table-responsive">
+              <table class="comparison-table" id="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>MAE</th>
+                    <th>MSE</th>
+                    <th>RMSE</th>
+                    <th>R² Score</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-model-row="linear">
+                    <td><strong>Linear Regression</strong></td>
+                    <td data-metric="mae">Placeholder</td>
+                    <td data-metric="mse">Placeholder</td>
+                    <td data-metric="rmse">Placeholder</td>
+                    <td data-metric="r2">Placeholder</td>
+                  </tr>
+                  <tr data-model-row="knn">
+                    <td><strong>KNN Regression</strong></td>
+                    <td data-metric="mae">Placeholder</td>
+                    <td data-metric="mse">Placeholder</td>
+                    <td data-metric="rmse">Placeholder</td>
+                    <td data-metric="r2">Placeholder</td>
+                  </tr>
+                  <tr data-model-row="decision_tree">
+                    <td><strong>Decision Tree</strong></td>
+                    <td data-metric="mae">Placeholder</td>
+                    <td data-metric="mse">Placeholder</td>
+                    <td data-metric="rmse">Placeholder</td>
+                    <td data-metric="r2">Placeholder</td>
+                  </tr>
+                  <tr data-model-row="random_forest">
+                    <td><strong>Random Forest</strong></td>
+                    <td data-metric="mae">Placeholder</td>
+                    <td data-metric="mse">Placeholder</td>
+                    <td data-metric="rmse">Placeholder</td>
+                    <td data-metric="r2">Placeholder</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-note">
+              Note: Update <code>MODEL_METRICS</code> in <code>script.js</code> with your final experimental values to populate both this table and the comparison chart automatically.
+            </p>
+          </div>
+
+          <!-- Vanilla JS Canvas Comparison Chart -->
+          <div class="chart-card card">
+            <div class="chart-header">
+              <h3>Interactive Comparison Chart</h3>
+              <div class="chart-controls" role="tablist" aria-label="Select metric to chart">
+                <button type="button" class="chart-tab active" data-chart-metric="mae">MAE</button>
+                <button type="button" class="chart-tab" data-chart-metric="mse">MSE</button>
+                <button type="button" class="chart-tab" data-chart-metric="rmse">RMSE</button>
+                <button type="button" class="chart-tab" data-chart-metric="r2">R² Score</button>
+              </div>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="model-comparison-chart" width="600" height="320" aria-label="Bar chart comparing machine learning models"></canvas>
+            </div>
+            <p class="chart-status" id="chart-status-text">
+              Status: Awaiting actual model results in <code>script.js</code> (no synthetic values shown).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR PROJECT MEMBERS SECTION -->
+    <section class="section" id="partners">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Our Project Members</h2>
+          <p class="section-subtitle">Click on any member to open their dedicated profile page</p>
+        </div>
+
+        <div class="partners-grid">
+          <!-- Member 1 Card -->
+          <div class="partner-summary-card">
+            <img src="assets/member-1.jpg" alt="Badal Sharma Avatar" class="partner-avatar-sm" />
+            <h3>Badal Sharma</h3>
+            <p class="partner-role-sm">Team Leader • Applied Linear Regression Model</p>
+            <button type="button" class="btn btn-primary open-partner-btn" data-target="partner-1">
+              Open Member 1 Page →
+            </button>
+          </div>
+
+          <!-- Member 2 Card -->
+          <div class="partner-summary-card">
+            <img src="assets/partner-placeholder.svg" alt="Hemant Avatar" class="partner-avatar-sm" />
+            <h3>Hemant</h3>
+            <p class="partner-role-sm">Team Member • KNN Regression Model</p>
+            <button type="button" class="btn btn-primary open-partner-btn" data-target="partner-2">
+              Open Member 2 Page →
+            </button>
+          </div>
+
+          <!-- Member 3 Card -->
+          <div class="partner-summary-card">
+            <img src="assets/partner-placeholder.svg" alt="Lakshay Jain Avatar" class="partner-avatar-sm" />
+            <h3>Lakshay Jain</h3>
+            <p class="partner-role-sm">Team Member • Decision Tree Regression Model</p>
+            <button type="button" class="btn btn-primary open-partner-btn" data-target="partner-3">
+              Open Member 3 Page →
+            </button>
+          </div>
+
+          <!-- Member 4 Card -->
+          <div class="partner-summary-card">
+            <img src="assets/partner-placeholder.svg" alt="Himanshu Avatar" class="partner-avatar-sm" />
+            <h3>Himanshu</h3>
+            <p class="partner-role-sm">Team Member • Random Forest Regression Model</p>
+            <button type="button" class="btn btn-primary open-partner-btn" data-target="partner-4">
+              Open Member 4 Page →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADDITIONAL ACADEMIC SECTIONS -->
+    <section class="section alt-bg" id="methodology">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Project Details &amp; Methodology</h2>
+          <p class="section-subtitle">Structured machine learning workflow from raw weather data to final evaluation</p>
+        </div>
+
+        <div class="academic-grid">
+          <!-- Project Objectives -->
+          <div class="card academic-card">
+            <h3>Project Objectives</h3>
+            <ul class="clean-list">
+              <li>Analyze key meteorological parameters influencing surface temperature.</li>
+              <li>Preprocess historical weather data by handling missing values and scaling features.</li>
+              <li>Train and evaluate four regression models: Linear Regression, KNN, Decision Tree, and Random Forest.</li>
+              <li>Apply Hyperparameter Tuning to optimize predictive accuracy.</li>
+              <li>Compare models using MAE, MSE, RMSE, and R² Score to select the best model.</li>
+            </ul>
+          </div>
+
+          <!-- Technologies Used -->
+          <div class="card academic-card">
+            <h3>Technologies Used</h3>
+            <div class="tech-tags">
+              <span class="tech-pill">Python 3</span>
+              <span class="tech-pill">Scikit-Learn</span>
+              <span class="tech-pill">Pandas</span>
+              <span class="tech-pill">NumPy</span>
+              <span class="tech-pill">Matplotlib / Seaborn</span>
+              <span class="tech-pill">Jupyter / Google Colab</span>
+              <span class="tech-pill">HTML5</span>
+              <span class="tech-pill">CSS3</span>
+              <span class="tech-pill">Vanilla JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Methodology Pipeline -->
+        <div class="card methodology-card">
+          <h3>Project Methodology / Workflow</h3>
+          <div class="pipeline-steps">
+            <div class="pipeline-step">
+              <span class="step-num">01</span>
+              <h4>Data Collection</h4>
+              <p>Collected historical weather data from Open-Meteo (temperature, humidity, dew point, wind, precipitation, cloud cover, pressure, and apparent temperature).</p>
+            </div>
+            <div class="pipeline-step">
+              <span class="step-num">02</span>
+              <h4>Data Preprocessing</h4>
+              <p>Removed missing target records, checked duplicates, handled missing weather values, engineered cyclical date/time features, and scaled features where needed.</p>
+            </div>
+            <div class="pipeline-step">
+              <span class="step-num">03</span>
+              <h4>Train-Test Split</h4>
+              <p>Split 54,800 cleaned records chronologically into 80% training (43,840) and 20% testing (10,960) to evaluate on later observations.</p>
+            </div>
+            <div class="pipeline-step">
+              <span class="step-num">04</span>
+              <h4>Model Training</h4>
+              <p>Trained Linear Regression, KNN Regression, Decision Tree Regression, and Random Forest Regression to predict 2-metre air temperature (°C).</p>
+            </div>
+            <div class="pipeline-step">
+              <span class="step-num">05</span>
+              <h4>Hyperparameter Tuning</h4>
+              <p>Applied GridSearchCV with TimeSeriesSplit cross-validation for KNN, Decision Tree, and Random Forest; Linear Regression served as baseline.</p>
+            </div>
+            <div class="pipeline-step">
+              <span class="step-num">06</span>
+              <h4>Model Evaluation</h4>
+              <p>Compared all four models using MAE, MSE, RMSE, and R² Score; Linear Regression achieved the best reported score (R² = 0.9981, MAE = 0.2728°C).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hyperparameter Tuning & Results/Conclusion/Future Scope -->
+        <div class="academic-grid three-col">
+          <div class="card academic-card">
+            <h3>Hyperparameter Tuning</h3>
+            <p>
+              GridSearchCV with 3-fold <code>TimeSeriesSplit</code> was used to preserve chronological order and reduce overfitting:
+            </p>
+            <ul class="clean-list">
+              <li><strong>Linear Regression:</strong> Baseline (<code>fit_intercept=True</code>, <code>positive=False</code>)</li>
+              <li><strong>KNN:</strong> <code>n_neighbors</code>, <code>weights</code>, <code>metric</code> / <code>p</code></li>
+              <li><strong>Decision Tree:</strong> <code>max_depth</code>, <code>min_samples_split</code>, <code>min_samples_leaf</code></li>
+              <li><strong>Random Forest:</strong> <code>n_estimators</code>, <code>max_depth</code>, <code>min_samples_split</code>, <code>max_features</code></li>
+            </ul>
+          </div>
+
+          <div class="card academic-card">
+            <h3>Results &amp; Discussion</h3>
+            <p style="margin-bottom: 10px;">
+              <strong>Model Comparison:</strong> Linear Regression achieved the strongest reported results (MAE: 0.2728°C, RMSE: 0.3207°C, R²: 0.9981). KNN recorded R² = 0.9290, while Decision Tree and Random Forest achieved R² = 0.8122 and 0.8137 respectively.
+            </p>
+            <p style="margin-bottom: 10px;">
+              <strong>Key Features:</strong> Apparent temperature correlated strongly with target temperature (~0.96) and led Random Forest importance (~86.17%), followed by vapour pressure deficit (~13.60%).
+            </p>
+            <p>
+              <strong>Observation:</strong> All four models should be evaluated on the exact same chronological split and preprocessing pipeline before declaring a final winner.
+            </p>
+          </div>
+
+          <div class="card academic-card">
+            <h3>Conclusion &amp; Future Scope</h3>
+            <p style="margin-bottom: 10px;">
+              <strong>Conclusion:</strong> The project demonstrates end-to-end temperature prediction on the Open-Meteo dataset across four regression models, with Linear Regression achieving the strongest earlier benchmark (R² = 0.9981, MAE = 0.2728°C).
+            </p>
+            <p>
+              <strong>Future Scope:</strong> Standardizing all models on one unified pipeline, integrating real-time weather APIs, deep learning time-series models (LSTM), and multi-day forecasting.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PHASE 5 – FEATURE IMPORTANCE ANALYSIS AND INTERPRETATION -->
+    <section class="section feature-phase-section" id="feature-importance">
+      <div class="container">
+        <div class="section-header">
+          <span class="phase-pill">Phase 5 • Model Explainability</span>
+          <h2 class="section-title feature-title-underline">Phase 5 – Feature Importance Analysis and Interpretation</h2>
+          <p class="section-subtitle">Top 5 Features Ranked by Random Forest Feature Importance</p>
+        </div>
+
+        <div class="feature-importance-grid">
+          <!-- Left: Top 5 Features Table -->
+          <div class="card feature-table-card">
+            <div class="table-card-top">
+              <p class="table-caption">Top 5 Features Ranked by Random Forest Feature Importance</p>
+              <span class="rf-badge">Random Forest</span>
+            </div>
+            <div class="table-responsive">
+              <table class="comparison-table feature-table">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Feature</th>
+                    <th>Importance</th>
+                    <th>Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="rank-badge rank-1">1</span></td>
+                    <td><strong>Humidity</strong></td>
+                    <td><span class="val-pill">Actual value</span></td>
+                    <td>Moisture level in the atmosphere</td>
+                  </tr>
+                  <tr>
+                    <td><span class="rank-badge rank-2">2</span></td>
+                    <td><strong>Pressure</strong></td>
+                    <td><span class="val-pill">Actual value</span></td>
+                    <td>Atmospheric pressure affects weather</td>
+                  </tr>
+                  <tr>
+                    <td><span class="rank-badge rank-3">3</span></td>
+                    <td><strong>Wind Speed</strong></td>
+                    <td><span class="val-pill">Actual value</span></td>
+                    <td>Wind movement influences temperature</td>
+                  </tr>
+                  <tr>
+                    <td><span class="rank-badge rank-4">4</span></td>
+                    <td><strong>Cloud Cover</strong></td>
+                    <td><span class="val-pill">Actual value</span></td>
+                    <td>Cloud coverage affects heating and cooling</td>
+                  </tr>
+                  <tr>
+                    <td><span class="rank-badge rank-5">5</span></td>
+                    <td><strong>Precipitation</strong></td>
+                    <td><span class="val-pill">Actual value</span></td>
+                    <td>Rainfall conditions influence temperature</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Right: Feature Interpretation Points -->
+          <div class="card feature-interpretation-card">
+            <h3>Key Interpretations</h3>
+            <ul class="feature-interpretation-list">
+              <li class="interp-item interp-blue">
+                <strong>Humidity &amp; Atmospheric Pressure:</strong> Moisture levels and pressure variations act as primary atmospheric indicators for temperature shifts.
+              </li>
+              <li class="interp-item interp-indigo">
+                <strong>Wind Speed &amp; Cloud Cover:</strong> Wind movement redistributes surface heat while cloud coverage regulates daytime solar heating and nighttime cooling.
+              </li>
+              <li class="interp-item interp-teal">
+                <strong>Precipitation:</strong> Rainfall conditions directly cool surface air and influence short-term temperature patterns.
+              </li>
+              <li class="interp-item interp-amber">
+                <strong>Random Forest Insight:</strong> Ranking feature importance validates that the ensemble model relies on physically meaningful weather parameters.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT INFORMATION SECTION -->
+    <section class="section alt-bg" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Contact Information</h2>
+          <p class="section-subtitle">Get in touch with the project team for queries, dataset details, or collaboration</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card contact-details">
+            <h3>Project &amp; Academic Details</h3>
+            <div class="contact-item">
+              <strong>University / Department:</strong>
+              <span>[Placeholder: Department of Computer Science &amp; Engineering]</span>
+            </div>
+            <div class="contact-item">
+              <strong>Project Email:</strong>
+              <span id="project-email">weather.ml.project@example.com</span>
+              <button type="button" class="btn-inline-copy" id="copy-email-btn" title="Copy email address">Copy</button>
+            </div>
+            <div class="contact-item">
+              <strong>GitHub Repository:</strong>
+              <!-- TODO: Replace with your actual GitHub repository link -->
+              <a href="#github-placeholder" class="inline-link" data-placeholder="true">[Placeholder: GitHub Repository Link]</a>
+            </div>
+          </div>
+
+          <form class="card contact-form" id="contact-form">
+            <h3>Send a Message</h3>
+            <div class="form-group">
+              <label for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Your Email</label>
+              <input type="email" id="contact-email" name="email" placeholder="Enter your email" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="3" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       DEDICATED MEMBER 1 PAGE VIEW
+       (Edit Member 1 details directly inside this section)
+       ===================================================================== -->
+  <section id="partner-1-view" class="page-view partner-page" aria-hidden="true">
+    <div class="container">
+      <div class="partner-page-topbar">
+        <button type="button" class="btn btn-outline back-home-btn">← Back to Project Overview</button>
+        <div class="partner-switcher">
+          <button type="button" class="switch-pill active" data-target="partner-1">Member 1</button>
+          <button type="button" class="switch-pill" data-target="partner-2">Member 2</button>
+          <button type="button" class="switch-pill" data-target="partner-3">Member 3</button>
+          <button type="button" class="switch-pill" data-target="partner-4">Member 4</button>
+        </div>
+      </div>
+
+      <div class="partner-profile-card card">
+        <div class="partner-header">
+          <img src="assets/member-1.jpg" alt="Badal Sharma Profile Photo" class="partner-photo" />
+          <div class="partner-identity">
+            <span class="partner-badge">Team Leader • Member 1</span>
+            <h2>Badal Sharma</h2>
+            <p class="partner-meta"><strong>Roll No:</strong> 2K25CSUN01259</p>
+            <p class="partner-meta"><strong>University:</strong> Manav Rachna University</p>
+            <p class="partner-meta"><strong>Role in Project:</strong> Applied Linear Regression Model for Weather Prediction</p>
+            <div class="partner-social-links">
+              <a href="https://github.com/dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub Profile</a>
+              <a href="https://www.linkedin.com/in/badal-sharma-630888375/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">LinkedIn Profile</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="partner-details-grid">
+          <div class="detail-block">
+            <h3>Skills</h3>
+            <div class="feature-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-Learn</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Data Visualization</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>Project Contribution</h3>
+            <p>
+              Led the Weather Prediction System project team, coordinated the end-to-end machine learning workflow, and applied the Linear Regression model for temperature prediction using the historical weather dataset.
+            </p>
+          </div>
+        </div>
+
+        <!-- Member 1 Project Files & Deliverables -->
+        <div class="deliverables-section">
+          <div class="deliverables-header">
+            <span>Title</span>
+            <span>Access File</span>
+          </div>
+          <div class="deliverables-list">
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge html">HTML</span>
+                <span class="deliverable-title">Weather Prediction Code.ipynb - Colab.html</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Badal Sharma</span>
+                <a href="https://colab.research.google.com/drive/1F2U7-TUIfqMBAYo5Y6t28QMKGnc387-9?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge pptx">PPTX</span>
+                <span class="deliverable-title">Weather Prediction Poster.pptx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Badal Sharma</span>
+                <a href="https://docs.google.com/document/d/1EhcHL5JwVkcKBpSCS-_L4PXGOQjs1K1t/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge docx">DOCX</span>
+                <span class="deliverable-title">Weather Prediction ProjectReport.docx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Badal Sharma</span>
+                <a href="https://docs.google.com/document/d/1JVmNebxg6ZP-ymGJ4ly0w8Z5M56NI8FK/edit?usp=sharing&ouid=112228299984341203750&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge xlsx">XLSX</span>
+                <span class="deliverable-title">Weather Prediction Model_Analysis.xlsx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Badal Sharma</span>
+                <a href="https://docs.google.com/spreadsheets/d/1Q8tEzlmfLQwIjR5dftxLT2C-HSe59yuH/edit?usp=sharing&ouid=112228299984341203750&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge result">RES</span>
+                <span class="deliverable-title">Weather Prediction - Model Results &amp; Evaluation Report</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Badal Sharma</span>
+                <a href="https://docs.google.com/document/d/1Oi1VuaDR7F3NbRxWZAxNEUspaxuFWW3K/edit?usp=sharing&ouid=112228299984341203750&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED MEMBER 2 PAGE VIEW
+       (Edit Member 2 details directly inside this section)
+       ===================================================================== -->
+  <section id="partner-2-view" class="page-view partner-page" aria-hidden="true">
+    <div class="container">
+      <div class="partner-page-topbar">
+        <button type="button" class="btn btn-outline back-home-btn">← Back to Project Overview</button>
+        <div class="partner-switcher">
+          <button type="button" class="switch-pill" data-target="partner-1">Member 1</button>
+          <button type="button" class="switch-pill active" data-target="partner-2">Member 2</button>
+          <button type="button" class="switch-pill" data-target="partner-3">Member 3</button>
+          <button type="button" class="switch-pill" data-target="partner-4">Member 4</button>
+        </div>
+      </div>
+
+      <div class="partner-profile-card card">
+        <div class="partner-header">
+          <img src="assets/partner-placeholder.svg" alt="Hemant Profile Photo" class="partner-photo" />
+          <div class="partner-identity">
+            <span class="partner-badge">Team Member • Member 2</span>
+            <h2>Hemant</h2>
+            <p class="partner-meta"><strong>Roll No:</strong> 2K25CSUN01277</p>
+            <p class="partner-meta"><strong>University:</strong> Manav Rachna University</p>
+            <p class="partner-meta"><strong>Role in Project:</strong> Applied KNN Regression Model for Weather Prediction</p>
+            <div class="partner-social-links">
+              <!-- TODO: Replace with Hemant GitHub and LinkedIn URLs -->
+              <a href="#github-partner-2" class="btn btn-primary btn-sm" data-placeholder="true">GitHub Profile</a>
+              <a href="#linkedin-partner-2" class="btn btn-outline btn-sm" data-placeholder="true">LinkedIn Profile</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="partner-details-grid">
+          <div class="detail-block">
+            <h3>Skills</h3>
+            <div class="feature-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">GridSearchCV</span>
+              <span class="tag">Model Evaluation</span>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>Project Contribution</h3>
+            <p>
+              Implemented and evaluated the K-Nearest Neighbors (KNN) Regression model for weather temperature prediction, including feature scaling, hyperparameter tuning, and model performance analysis.
+            </p>
+          </div>
+        </div>
+
+        <!-- Member 2 Project Files & Deliverables -->
+        <div class="deliverables-section">
+          <div class="deliverables-header">
+            <span>Title</span>
+            <span>Access File</span>
+          </div>
+          <div class="deliverables-list">
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge html">HTML</span>
+                <span class="deliverable-title">Weather Prediction Code.ipynb - Colab.html</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Hemant</span>
+                <a href="https://colab.research.google.com/drive/1r_eaW4xq71TvXCUciYchSFXNSrMFXaJs?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge pptx">PPTX</span>
+                <span class="deliverable-title">Weather Prediction Poster.pptx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Hemant</span>
+                <a href="https://docs.google.com/document/d/1EhcHL5JwVkcKBpSCS-_L4PXGOQjs1K1t/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge docx">DOCX</span>
+                <span class="deliverable-title">Weather Prediction ProjectReport.docx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Hemant</span>
+                <a href="https://docs.google.com/document/d/1HDmec6Ntln-qbaqAYfdx0C2pf9XHLffq/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge xlsx">XLSX</span>
+                <span class="deliverable-title">Weather Prediction Model_Analysis.xlsx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Hemant</span>
+                <a href="https://docs.google.com/spreadsheets/d/1zVLrxcicSHUCMFtAzSsAOlx-QA6iN_Z1/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge result">RES</span>
+                <span class="deliverable-title">Weather Prediction - Model Results &amp; Evaluation Report</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Hemant</span>
+                <a href="https://docs.google.com/document/d/1KfKbgmCur0lexaqmIGS0P2vjKIKGP0ht/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED MEMBER 3 PAGE VIEW
+       (Edit Member 3 details directly inside this section)
+       ===================================================================== -->
+  <section id="partner-3-view" class="page-view partner-page" aria-hidden="true">
+    <div class="container">
+      <div class="partner-page-topbar">
+        <button type="button" class="btn btn-outline back-home-btn">← Back to Project Overview</button>
+        <div class="partner-switcher">
+          <button type="button" class="switch-pill" data-target="partner-1">Member 1</button>
+          <button type="button" class="switch-pill" data-target="partner-2">Member 2</button>
+          <button type="button" class="switch-pill active" data-target="partner-3">Member 3</button>
+          <button type="button" class="switch-pill" data-target="partner-4">Member 4</button>
+        </div>
+      </div>
+
+      <div class="partner-profile-card card">
+        <div class="partner-header">
+          <img src="assets/partner-placeholder.svg" alt="Lakshay Jain Profile Photo" class="partner-photo" />
+          <div class="partner-identity">
+            <span class="partner-badge">Team Member • Member 3</span>
+            <h2>Lakshay Jain</h2>
+            <p class="partner-meta"><strong>Roll No:</strong> 2K25CSUN01259</p>
+            <p class="partner-meta"><strong>University:</strong> Manav Rachna University</p>
+            <p class="partner-meta"><strong>Role in Project:</strong> Applied Decision Tree Regression Model for Weather Prediction</p>
+            <div class="partner-social-links">
+              <!-- TODO: Replace with Lakshay Jain GitHub and LinkedIn URLs -->
+              <a href="#github-partner-3" class="btn btn-primary btn-sm" data-placeholder="true">GitHub Profile</a>
+              <a href="#linkedin-partner-3" class="btn btn-outline btn-sm" data-placeholder="true">LinkedIn Profile</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="partner-details-grid">
+          <div class="detail-block">
+            <h3>Skills</h3>
+            <div class="feature-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-Learn</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">Decision Tree</span>
+              <span class="tag">Model Evaluation</span>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>Project Contribution</h3>
+            <p>
+              Implemented and evaluated the Decision Tree Regression model for weather temperature prediction, including tree depth tuning, feature splitting analysis, and error metric evaluation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Member 3 Project Files & Deliverables -->
+        <div class="deliverables-section">
+          <div class="deliverables-header">
+            <span>Title</span>
+            <span>Access File</span>
+          </div>
+          <div class="deliverables-list">
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge html">HTML</span>
+                <span class="deliverable-title">Weather Prediction Code.ipynb - Colab.html</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Lakshay Jain</span>
+                <a href="https://colab.research.google.com/drive/1QPIbnoISPBF2L4BOAgiealHQS-SrQgre?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge pptx">PPTX</span>
+                <span class="deliverable-title">Weather Prediction Poster.pptx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Lakshay Jain</span>
+                <a href="https://docs.google.com/document/d/1EhcHL5JwVkcKBpSCS-_L4PXGOQjs1K1t/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge docx">DOCX</span>
+                <span class="deliverable-title">Weather Prediction ProjectReport.docx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Lakshay Jain</span>
+                <a href="https://docs.google.com/document/d/1HDmec6Ntln-qbaqAYfdx0C2pf9XHLffq/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge xlsx">XLSX</span>
+                <span class="deliverable-title">Weather Prediction Model_Analysis.xlsx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Lakshay Jain</span>
+                <a href="https://docs.google.com/spreadsheets/d/1pU99uU8VSObjyLKg4phoDa-85nPici56/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge result">RES</span>
+                <span class="deliverable-title">Weather Prediction - Model Results &amp; Evaluation Report</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Lakshay Jain</span>
+                <a href="https://docs.google.com/document/d/1gFG_r6byUXudSKb5MiFCY5OGiUbOU7hZ/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEDICATED MEMBER 4 PAGE VIEW
+       (Edit Member 4 details directly inside this section)
+       ===================================================================== -->
+  <section id="partner-4-view" class="page-view partner-page" aria-hidden="true">
+    <div class="container">
+      <div class="partner-page-topbar">
+        <button type="button" class="btn btn-outline back-home-btn">← Back to Project Overview</button>
+        <div class="partner-switcher">
+          <button type="button" class="switch-pill" data-target="partner-1">Member 1</button>
+          <button type="button" class="switch-pill" data-target="partner-2">Member 2</button>
+          <button type="button" class="switch-pill" data-target="partner-3">Member 3</button>
+          <button type="button" class="switch-pill active" data-target="partner-4">Member 4</button>
+        </div>
+      </div>
+
+      <div class="partner-profile-card card">
+        <div class="partner-header">
+          <img src="assets/partner-placeholder.svg" alt="Himanshu Profile Photo" class="partner-photo" />
+          <div class="partner-identity">
+            <span class="partner-badge">Team Member • Member 4</span>
+            <h2>Himanshu</h2>
+            <p class="partner-meta"><strong>Roll No:</strong> 2K25CSUN01278</p>
+            <p class="partner-meta"><strong>University:</strong> Manav Rachna University</p>
+            <p class="partner-meta"><strong>Role in Project:</strong> Applied Random Forest Regression Model for Weather Prediction</p>
+            <div class="partner-social-links">
+              <!-- TODO: Replace with Himanshu GitHub and LinkedIn URLs -->
+              <a href="#github-partner-4" class="btn btn-primary btn-sm" data-placeholder="true">GitHub Profile</a>
+              <a href="#linkedin-partner-4" class="btn btn-outline btn-sm" data-placeholder="true">LinkedIn Profile</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="partner-details-grid">
+          <div class="detail-block">
+            <h3>Skills</h3>
+            <div class="feature-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-Learn</span>
+              <span class="tag">Random Forest</span>
+              <span class="tag">Data Analysis</span>
+              <span class="tag">Matplotlib</span>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <h3>Project Contribution</h3>
+            <p>
+              Implemented and evaluated the Random Forest Regression model for weather temperature prediction, including ensemble hyperparameter tuning, cross-validation testing, and feature importance analysis.
+            </p>
+          </div>
+        </div>
+
+        <!-- Member 4 Project Files & Deliverables -->
+        <div class="deliverables-section">
+          <div class="deliverables-header">
+            <span>Title</span>
+            <span>Access File</span>
+          </div>
+          <div class="deliverables-list">
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge html">HTML</span>
+                <span class="deliverable-title">Weather Prediction Code.ipynb - Colab.html</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Himanshu</span>
+                <a href="https://colab.research.google.com/drive/1UDImS7dxUxm5JZvemrakf-ZgXkP8cxoo?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge pptx">PPTX</span>
+                <span class="deliverable-title">Weather Prediction Poster.pptx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Himanshu</span>
+                <a href="https://docs.google.com/document/d/1EhcHL5JwVkcKBpSCS-_L4PXGOQjs1K1t/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge docx">DOCX</span>
+                <span class="deliverable-title">Weather Prediction ProjectReport.docx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Himanshu</span>
+                <a href="https://docs.google.com/document/d/1HDmec6Ntln-qbaqAYfdx0C2pf9XHLffq/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge xlsx">XLSX</span>
+                <span class="deliverable-title">Weather Prediction Model_Analysis.xlsx</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Himanshu</span>
+                <a href="https://docs.google.com/spreadsheets/d/17l04w15E_bB_gb6Fd0UWRXmgcF9onfnM/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+            <div class="deliverable-item">
+              <div class="deliverable-info">
+                <span class="file-badge result">RES</span>
+                <span class="deliverable-title">Weather Prediction - Model Results &amp; Evaluation Report</span>
+              </div>
+              <div class="deliverable-meta">
+                <span class="deliverable-date">Himanshu</span>
+                <a href="https://docs.google.com/document/d/1ieWIo9GlSgNOEE7lnWifEUAvcam1CqD9/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODEL RESULTS MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="model-modal" role="dialog" aria-modal="true" aria-labelledby="modal-model-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-model-title">Model Results</h3>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-model-body">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       FOOTER
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 Weather Prediction System • Machine Learning Academic Project</p>
+      <div class="footer-links">
+        <a href="#home" class="footer-home-link">Overview</a>
+        <a href="#dataset" class="footer-section-link">Dataset</a>
+        <a href="#models" class="footer-section-link">Models</a>
+        <a href="#comparison" class="footer-section-link">Comparison</a>
+        <a href="#contact" class="footer-section-link">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
