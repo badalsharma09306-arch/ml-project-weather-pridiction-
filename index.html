@@ -523,7 +523,7 @@
             <div class="pipeline-step">
               <span class="step-num">06</span>
               <h4>Model Evaluation</h4>
-              <p>Compared all four models using MAE, MSE, RMSE, and R² Score; Linear Regression achieved the best reported score (R² = 0.9981, MAE = 0.2728°C).</p>
+              <p>Compared all four models using MAE, MSE, RMSE, and R² Score; KNN Regression achieved the best overall R² (0.9290) and lowest RMSE (1.9854°C).</p>
             </div>
           </div>
         </div>
@@ -546,23 +546,23 @@
           <div class="card academic-card">
             <h3>Results &amp; Discussion</h3>
             <p style="margin-bottom: 10px;">
-              <strong>Model Comparison:</strong> Linear Regression achieved the strongest reported results (MAE: 0.2728°C, RMSE: 0.3207°C, R²: 0.9981). KNN recorded R² = 0.9290, while Decision Tree and Random Forest achieved R² = 0.8122 and 0.8137 respectively.
+              <strong>Model Comparison:</strong> KNN Regression achieved the highest R² Score (0.9290) and lowest RMSE (1.9854°C), followed by Random Forest (MAE: 1.3064°C, R²: 0.8137) and Decision Tree (MAE: 1.3831°C, R²: 0.8122). Linear Regression had a low median error (0.0834°C), but unseen one-hot categories raised its test RMSE to 5.2393°C (R²: 0.4937).
             </p>
             <p style="margin-bottom: 10px;">
-              <strong>Key Features:</strong> Apparent temperature correlated strongly with target temperature (~0.96) and led Random Forest importance (~86.17%), followed by vapour pressure deficit (~13.60%).
+              <strong>Key Features:</strong> Apparent temperature correlated strongly with target temperature (~0.96) and led tree-based importance (~86.17%), followed by vapour pressure deficit (~13.60%).
             </p>
             <p>
-              <strong>Observation:</strong> All four models should be evaluated on the exact same chronological split and preprocessing pipeline before declaring a final winner.
+              <strong>Observation:</strong> Keeping humidity and dew point as continuous numeric features prevents unseen-category fallback errors and improves generalization.
             </p>
           </div>
 
           <div class="card academic-card">
             <h3>Conclusion &amp; Future Scope</h3>
             <p style="margin-bottom: 10px;">
-              <strong>Conclusion:</strong> The project demonstrates end-to-end temperature prediction on the Open-Meteo dataset across four regression models, with Linear Regression achieving the strongest earlier benchmark (R² = 0.9981, MAE = 0.2728°C).
+              <strong>Conclusion &amp; Best Model Selection:</strong> Comparing all four models across MAE, MSE, RMSE, and R², we select <strong>KNN Regression</strong> as our best-performing model (highest R² = <strong>0.9290 / 92.90%</strong>, lowest RMSE = <strong>1.9854°C</strong>, lowest MSE = <strong>3.9419</strong>), with <strong>Random Forest</strong> as a strong runner-up (lowest MAE = <strong>1.3064°C</strong>, R² = <strong>0.8137</strong>).
             </p>
             <p>
-              <strong>Future Scope:</strong> Standardizing all models on one unified pipeline, integrating real-time weather APIs, deep learning time-series models (LSTM), and multi-day forecasting.
+              <strong>Future Scope:</strong> Standardizing all models on continuous numeric preprocessing, integrating real-time weather APIs, deep learning time-series models (LSTM), and multi-day forecasting.
             </p>
           </div>
         </div>
@@ -777,7 +777,7 @@
               </div>
               <div class="deliverable-meta">
                 <span class="deliverable-date">Badal Sharma</span>
-                <a href="https://docs.google.com/document/d/1EhcHL5JwVkcKBpSCS-_L4PXGOQjs1K1t/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+                <a href="poster/weather-prediction-poster.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
               </div>
             </div>
             <div class="deliverable-item">
@@ -797,7 +797,7 @@
               </div>
               <div class="deliverable-meta">
                 <span class="deliverable-date">Badal Sharma</span>
-                <a href="https://docs.google.com/spreadsheets/d/1Q8tEzlmfLQwIjR5dftxLT2C-HSe59yuH/edit?usp=sharing&ouid=112228299984341203750&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+                <a href="https://docs.google.com/spreadsheets/d/1zWG2S1c2bElstqPncgWInVe-_EOmnqV_/edit?usp=sharing&ouid=105901043169027661975&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
               </div>
             </div>
             <div class="deliverable-item">
@@ -807,7 +807,7 @@
               </div>
               <div class="deliverable-meta">
                 <span class="deliverable-date">Badal Sharma</span>
-                <a href="https://docs.google.com/document/d/1Oi1VuaDR7F3NbRxWZAxNEUspaxuFWW3K/edit?usp=sharing&ouid=112228299984341203750&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+                <a href="https://docs.google.com/document/d/1GQZ09SPJvc487nSh-A0_GLTup9O1ikX9/edit?usp=sharing&ouid=105901043169027661975&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
               </div>
             </div>
           </div>
@@ -893,7 +893,7 @@
               </div>
               <div class="deliverable-meta">
                 <span class="deliverable-date">Hemant</span>
-                <a href="https://docs.google.com/document/d/1EhcHL5JwVkcKBpSCS-_L4PXGOQjs1K1t/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+                <a href="poster/weather-prediction-poster.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
               </div>
             </div>
             <div class="deliverable-item">
@@ -1009,7 +1009,7 @@
               </div>
               <div class="deliverable-meta">
                 <span class="deliverable-date">Lakshay Jain</span>
-                <a href="https://docs.google.com/document/d/1EhcHL5JwVkcKBpSCS-_L4PXGOQjs1K1t/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+                <a href="poster/weather-prediction-poster.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
               </div>
             </div>
             <div class="deliverable-item">
@@ -1125,7 +1125,7 @@
               </div>
               <div class="deliverable-meta">
                 <span class="deliverable-date">Himanshu</span>
-                <a href="https://docs.google.com/document/d/1EhcHL5JwVkcKBpSCS-_L4PXGOQjs1K1t/edit?usp=sharing&ouid=106430253801079021218&rtpof=true&sd=true" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
+                <a href="poster/weather-prediction-poster.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Open →</a>
               </div>
             </div>
             <div class="deliverable-item">

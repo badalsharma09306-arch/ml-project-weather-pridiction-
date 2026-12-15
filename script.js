@@ -20,12 +20,13 @@ const MODEL_METRICS = {
     shortName: 'Linear Reg.',
     description:
       'Models a linear relationship between input weather features (humidity, wind speed, precipitation, cloud cover, pressure) and target temperature.',
-    hyperparameters: 'fit_intercept=True, positive=False (Baseline OLS Regression)',
-    mae: 0.2728,
-    mse: 0.1028,
-    rmse: 0.3207,
-    r2: 0.9981,
-    reportUrl: 'results/random-forest-results.html'
+    hyperparameters: 'fit_intercept=True, positive=False (Best 5-Fold CV RMSE: 0.8111 °C)',
+    mae: 1.9532,
+    mse: 27.4502,
+    rmse: 5.2393,
+    r2: 0.4937,
+    reportUrl:
+      'https://docs.google.com/document/d/1GQZ09SPJvc487nSh-A0_GLTup9O1ikX9/edit?usp=sharing&ouid=105901043169027661975&rtpof=true&sd=true'
   },
   knn: {
     name: 'KNN Regression',

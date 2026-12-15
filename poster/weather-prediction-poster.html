@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Research Poster | Weather Temperature Prediction Using Machine Learning</title>
+  <style>
+    :root {
+      --navy: #0b2545;
+      --navy-2: #13315c;
+      --blue: #0b74b8;
+      --teal: #0d9488;
+      --indigo: #4f46e5;
+      --purple: #7c3aed;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 18px;
+    }
+
+    /* Top Toolbar (Hidden when printing) */
+    .poster-toolbar {
+      max-width: 1400px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid var(--blue);
+      transition: all 0.2s ease;
+    }
+
+    .tb-btn.primary { background: var(--blue); color: #fff; }
+    .tb-btn.primary:hover { background: #07598e; }
+    .tb-btn.outline { background: #fff; color: var(--blue); }
+    .tb-btn.outline:hover { background: #e0f2fe; }
+
+    /* Poster Sheet */
+    .poster-sheet {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 2px solid var(--navy);
+      box-shadow: 0 18px 45px rgba(11, 37, 69, 0.16);
+      overflow: hidden;
+    }
+
+    /* Banner Header */
+    .poster-header {
+      background: linear-gradient(135deg, #071930 0%, #0b2545 55%, #0b74b8 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 22px 28px 18px;
+      border-bottom: 4px solid #38bdf8;
+    }
+
+    .poster-header h1 {
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .poster-header .subtitle {
+      font-size: 0.96rem;
+      color: #bae6fd;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .poster-header .affiliation {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+    }
+
+    /* 3-Column Poster Body */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.65fr 1.05fr;
+      gap: 14px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Poster Blocks */
+    .p-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .p-head {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .p-head.blue { background: var(--blue); }
+    .p-head.teal { background: var(--teal); }
+    .p-head.indigo { background: var(--indigo); }
+    .p-head.purple { background: var(--purple); }
+
+    .p-body {
+      padding: 11px 13px;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .p-body p { margin-bottom: 7px; }
+    .p-body p:last-child { margin-bottom: 0; }
+
+    /* Compact Tables */
+    table.p-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.77rem;
+    }
+
+    table.p-table th,
+    table.p-table td {
+      padding: 5px 7px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    table.p-table th {
+      background: #eff6ff;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .best-row {
+      background: #ecfdf5;
+      font-weight: 700;
+    }
+
+    /* 7-Step Pipeline Strip */
+    .pipeline-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pipe-step {
+      background: #0b2545;
+      color: #ffffff;
+      padding: 7px 5px;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 0.71rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .pipe-step span {
+      display: block;
+      color: #38bdf8;
+      font-size: 0.68rem;
+      margin-bottom: 2px;
+    }
+
+    /* 4 Model Cards in Center Column */
+    .models-4-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .m-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .m-card-head {
+      padding: 6px 10px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .m-card-body {
+      padding: 9px 10px;
+      font-size: 0.77rem;
+    }
+
+    .m-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      margin: 7px 0;
+    }
+
+    .m-stat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 4px 6px;
+    }
+
+    .m-stat span { display: block; font-size: 0.66rem; color: var(--muted); text-transform: uppercase; }
+    .m-stat strong { font-size: 0.82rem; color: var(--navy); }
+
+    .winner-tag {
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Charts Row */
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .chart-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .chart-box canvas {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .sdg-item {
+      padding: 6px 8px;
+      border-left: 3px solid var(--teal);
+      background: #f0fdfa;
+      margin-bottom: 6px;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .sdg-item:last-child { margin-bottom: 0; }
+
+    .clean-ul {
+      padding-left: 16px;
+    }
+    .clean-ul li {
+      margin-bottom: 5px;
+    }
+
+    /* Bottom Footer Credits */
+    .poster-footer {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    .team-credits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .team-credits span {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    @media (max-width: 1100px) {
+      .poster-grid { grid-template-columns: 1fr; }
+      .pipeline-strip { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .models-4-grid, .charts-row { grid-template-columns: 1fr; }
+      .pipeline-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .poster-toolbar { display: none; }
+      .poster-sheet { box-shadow: none; border-width: 1px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Toolbar -->
+  <div class="poster-toolbar">
+    <a href="../index.html" class="tb-btn outline">← Back to Project Website</a>
+    <button type="button" class="tb-btn primary" onclick="window.print()">Print / Save Poster as PDF</button>
+  </div>
+
+  <!-- Academic Poster -->
+  <div class="poster-sheet">
+    <!-- Top Banner -->
+    <header class="poster-header">
+      <h1>WEATHER TEMPERATURE PREDICTION USING MACHINE LEARNING</h1>
+      <div class="subtitle">
+        A Comparative Study: Linear Regression | KNN Regression | Decision Tree | Random Forest &nbsp;•&nbsp; Open-Meteo Historical Dataset (54,800 Records)
+      </div>
+      <div class="affiliation">
+        Department of Computer Science &amp; Engineering &nbsp;|&nbsp; Manav Rachna University, Faridabad
+      </div>
+    </header>
+
+    <!-- 3-Column Body -->
+    <div class="poster-grid">
+      <!-- LEFT COLUMN -->
+      <div class="col">
+        <!-- Introduction & Problem Statement -->
+        <section class="p-box">
+          <div class="p-head blue">1. Introduction &amp; Problem Statement</div>
+          <div class="p-body">
+            <p>
+              Accurate air temperature forecasting is essential for agriculture, energy load planning, transportation, and climate monitoring. Traditional numerical weather models are computationally expensive for localized short-term estimation.
+            </p>
+            <p>
+              We formulate temperature prediction as a <strong>Supervised Regression</strong> problem predicting hourly 2-metre air temperature (<code>temperature_2m °C</code>) from historical meteorological parameters and cyclical time encodings.
+            </p>
+          </div>
+        </section>
+
+        <!-- Dataset Details -->
+        <section class="p-box">
+          <div class="p-head">2. Dataset: Open-Meteo (54,800 Rows × 14 Cols)</div>
+          <div class="p-body">
+            <p><strong>Source:</strong> Open-Meteo Historical Weather API (<code>open-meteo-28.65N77.27E231m.csv</code>)</p>
+            <p><strong>Split:</strong> Chronological 80:20 (43,840 Train / 10,960 Test) • <strong>Mean:</strong> 24.47 °C (Range: 2.1 – 46.1 °C)</p>
+            <table class="p-table" style="margin-top: 6px;">
+              <thead>
+                <tr><th>Feature</th><th>Unit</th><th>Role</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>temperature_2m</td><td>°C</td><td>Target Variable</td></tr>
+                <tr><td>relative_humidity_2m</td><td>%</td><td>Atmospheric Moisture</td></tr>
+                <tr><td>dew_point_2m</td><td>°C</td><td>Condensation Temp</td></tr>
+                <tr><td>wind_speed_10m / gusts</td><td>km/h</td><td>Wind Movement</td></tr>
+                <tr><td>cloud_cover</td><td>%</td><td>Solar Heating/Cooling</td></tr>
+                <tr><td>pressure_msl / surface</td><td>hPa</td><td>Atmospheric Pressure</td></tr>
+                <tr><td>precipitation / rain</td><td>mm</td><td>Rainfall Cooling</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SDG Addressed -->
+        <section class="p-box">
+          <div class="p-head teal">3. SDG Goals Addressed</div>
+          <div class="p-body">
+            <div class="sdg-item">
+              <strong>SDG 13 – Climate Action:</strong> Enables data-driven local weather monitoring and early heat/cold trend awareness.
+            </div>
+            <div class="sdg-item">
+              <strong>SDG 9 – Industry, Innovation &amp; Infrastructure:</strong> Applies scalable ML pipelines to open meteorological sensor data.
+            </div>
+          </div>
+        </section>
+
+        <!-- Evaluation Metrics -->
+        <section class="p-box">
+          <div class="p-head">4. Performance Metrics Used</div>
+          <div class="p-body">
+            <ul class="clean-ul">
+              <li><strong>MAE (°C):</strong> Mean Absolute Error — average magnitude of temperature errors.</li>
+              <li><strong>MSE:</strong> Mean Squared Error — penalizes larger prediction outliers.</li>
+              <li><strong>RMSE (°C):</strong> Root Mean Squared Error — standard deviation of residuals.</li>
+              <li><strong>R² Score:</strong> Proportion of temperature variance explained by the model.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- CENTER COLUMN -->
+      <div class="col">
+        <section class="p-box">
+          <div class="p-head">5. End-to-End ML Workflow &amp; Four Regression Models</div>
+          <div class="p-body">
+            <!-- 7-Step Pipeline -->
+            <div class="pipeline-strip">
+              <div class="pipe-step"><span>Step 1</span>Raw Data<br>(54,801)</div>
+              <div class="pipe-step"><span>Step 2</span>Cleaning<br>(54,800)</div>
+              <div class="pipe-step"><span>Step 3</span>Date<br>Features</div>
+              <div class="pipe-step"><span>Step 4</span>Cyclical<br>Sin / Cos</div>
+              <div class="pipe-step"><span>Step 5</span>Scale &amp;<br>Encode</div>
+              <div class="pipe-step"><span>Step 6</span>GridSearch<br>CV Tuning</div>
+              <div class="pipe-step"><span>Step 7</span>Final<br>Evaluation</div>
+            </div>
+
+            <!-- 4 Models -->
+            <div class="models-4-grid">
+              <!-- Linear Regression -->
+              <div class="m-card">
+                <div class="m-card-head" style="background: var(--blue);">
+                  <span>Linear Regression</span>
+                  <span>Badal Sharma</span>
+                </div>
+                <div class="m-card-body">
+                  <p>Baseline OLS model with <code>fit_intercept=True, positive=False</code> (5-fold CV RMSE: 0.8111 °C).</p>
+                  <div class="m-metrics">
+                    <div class="m-stat"><span>MAE</span><strong>1.9532 °C</strong></div>
+                    <div class="m-stat"><span>MSE</span><strong>27.4502</strong></div>
+                    <div class="m-stat"><span>RMSE</span><strong>5.2393 °C</strong></div>
+                    <div class="m-stat"><span>R² Score</span><strong>0.4937</strong></div>
+                  </div>
+                  <p style="color: var(--muted);">Median AE = 0.0834 °C; tail unseen one-hot categories increased RMSE.</p>
+                </div>
+              </div>
+
+              <!-- KNN Regression -->
+              <div class="m-card" style="border: 2px solid var(--teal);">
+                <div class="m-card-head" style="background: var(--teal);">
+                  <span>KNN Regression</span>
+                  <span class="winner-tag">BEST MODEL</span>
+                </div>
+                <div class="m-card-body">
+                  <p>Instance-based model tuned over <code>K=[3..20]</code> with <code>TimeSeriesSplit</code> &amp; <code>StandardScaler</code>.</p>
+                  <div class="m-metrics">
+                    <div class="m-stat"><span>MAE</span><strong>1.5260 °C</strong></div>
+                    <div class="m-stat"><span>MSE</span><strong>3.9419</strong></div>
+                    <div class="m-stat"><span>RMSE</span><strong>1.9854 °C</strong></div>
+                    <div class="m-stat"><span>R² Score</span><strong>0.9290 (92.9%)</strong></div>
+                  </div>
+                  <p style="color: #0f766e; font-weight: 600;">Achieved highest R² (0.9290) and lowest RMSE &amp; MSE overall.</p>
+                </div>
+              </div>
+
+              <!-- Decision Tree -->
+              <div class="m-card">
+                <div class="m-card-head" style="background: var(--indigo);">
+                  <span>Decision Tree</span>
+                  <span>Lakshay Jain</span>
+                </div>
+                <div class="m-card-body">
+                  <p>Best CV (0.3974 °C): <code>max_depth=15, min_samples_leaf=5, min_samples_split=5</code>.</p>
+                  <div class="m-metrics">
+                    <div class="m-stat"><span>MAE</span><strong>1.3831 °C</strong></div>
+                    <div class="m-stat"><span>MSE</span><strong>10.1834</strong></div>
+                    <div class="m-stat"><span>RMSE</span><strong>3.1911 °C</strong></div>
+                    <div class="m-stat"><span>R² Score</span><strong>0.8122</strong></div>
+                  </div>
+                  <p style="color: var(--muted);">Captures non-linear splits; slight overfitting vs. Train R² (0.9997).</p>
+                </div>
+              </div>
+
+              <!-- Random Forest -->
+              <div class="m-card">
+                <div class="m-card-head" style="background: var(--purple);">
+                  <span>Random Forest</span>
+                  <span>Himanshu</span>
+                </div>
+                <div class="m-card-body">
+                  <p>Ensemble (300 trees, <code>max_depth=15, min_leaf=2</code>, Best CV RMSE: 0.2438 °C).</p>
+                  <div class="m-metrics">
+                    <div class="m-stat"><span>MAE</span><strong>1.3064 °C</strong></div>
+                    <div class="m-stat"><span>MSE</span><strong>10.1000</strong></div>
+                    <div class="m-stat"><span>RMSE</span><strong>3.1780 °C</strong></div>
+                    <div class="m-stat"><span>R² Score</span><strong>0.8137</strong></div>
+                  </div>
+                  <p style="color: var(--muted);">Achieved lowest overall MAE (1.3064 °C) and strong R² (81.37%).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <div class="chart-box">
+            <canvas id="poster-r2-chart" width="380" height="220"></canvas>
+          </div>
+          <div class="chart-box">
+            <canvas id="poster-err-chart" width="380" height="220"></canvas>
+          </div>
+        </div>
+
+        <!-- Hyperparameter Tuning Summary -->
+        <section class="p-box">
+          <div class="p-head">6. Hyperparameter Tuning &amp; Cross-Validation Highlights</div>
+          <div class="p-body">
+            <table class="p-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>CV Strategy</th>
+                  <th>Best Tuned Parameters</th>
+                  <th>Best CV RMSE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Linear Regression</td>
+                  <td>5-Fold CV (4 fits)</td>
+                  <td><code>fit_intercept=True, positive=False</code></td>
+                  <td>0.8111 °C</td>
+                </tr>
+                <tr>
+                  <td>KNN Regression</td>
+                  <td>5-Fold TimeSeriesSplit (420 fits)</td>
+                  <td><code>n_neighbors ∈ {3,5,7,9,11,15,20}</code></td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>Decision Tree</td>
+                  <td>5-Fold CV (60 fits)</td>
+                  <td><code>max_depth=15, min_split=5, min_leaf=5</code></td>
+                  <td>0.3974 °C</td>
+                </tr>
+                <tr>
+                  <td>Random Forest</td>
+                  <td>5-Fold CV (60 fits)</td>
+                  <td><code>n_estimators=300, max_depth=15, min_leaf=2</code></td>
+                  <td>0.2438 °C</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col">
+        <!-- Model Comparison Table -->
+        <section class="p-box">
+          <div class="p-head">7. Model Comparison Summary</div>
+          <div class="p-body">
+            <table class="p-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>MAE</th>
+                  <th>MSE</th>
+                  <th>RMSE</th>
+                  <th>R²</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Linear Reg.</td>
+                  <td>1.9532</td>
+                  <td>27.4502</td>
+                  <td>5.2393</td>
+                  <td>0.4937</td>
+                </tr>
+                <tr class="best-row">
+                  <td>KNN Reg. ★</td>
+                  <td>1.5260</td>
+                  <td>3.9419</td>
+                  <td>1.9854</td>
+                  <td>0.9290</td>
+                </tr>
+                <tr>
+                  <td>Decision Tree</td>
+                  <td>1.3831</td>
+                  <td>10.1834</td>
+                  <td>3.1911</td>
+                  <td>0.8122</td>
+                </tr>
+                <tr>
+                  <td>Random Forest</td>
+                  <td>1.3064</td>
+                  <td>10.1000</td>
+                  <td>3.1780</td>
+                  <td>0.8137</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Feature Importance -->
+        <section class="p-box">
+          <div class="p-head purple">8. Feature Importance (Phase 5)</div>
+          <div class="p-body">
+            <table class="p-table">
+              <thead>
+                <tr><th>Rank</th><th>Meteorological Feature</th><th>Importance</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>apparent_temperature (°C)</td><td><strong>86.17%</strong></td></tr>
+                <tr><td>2</td><td>vapour_pressure_deficit (kPa)</td><td><strong>13.60%</strong></td></tr>
+                <tr><td>3</td><td>wind_speed_10m (km/h)</td><td>0.16%</td></tr>
+                <tr><td>4</td><td>wind_gusts_10m (km/h)</td><td>0.02%</td></tr>
+                <tr><td>5</td><td>pressure_msl (hPa)</td><td>0.01%</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top: 8px; color: var(--muted);">
+              Correlation analysis also confirmed strong positive correlation with apparent temperature (~0.96) and negative correlation with mean sea-level pressure (~-0.78).
+            </p>
+          </div>
+        </section>
+
+        <!-- Conclusions -->
+        <section class="p-box">
+          <div class="p-head teal">9. Conclusions &amp; Selected Model</div>
+          <div class="p-body">
+            <p>
+              <strong>Selected Best Model — KNN Regression:</strong> Achieved the highest variance explained (<strong>R² = 0.9290 / 92.90%</strong>), lowest <strong>RMSE (1.9854 °C)</strong>, and lowest <strong>MSE (3.9419)</strong> across the four evaluated algorithms.
+            </p>
+            <p>
+              <strong>Runner-up — Random Forest:</strong> Achieved the lowest <strong>MAE (1.3064 °C)</strong> and strong <strong>R² (0.8137)</strong>, outperforming single Decision Tree (R² = 0.8122).
+            </p>
+            <p>
+              <strong>Key Takeaway:</strong> Keeping humidity and dew point as continuous numeric features prevents unseen-category fallback errors in linear models and improves generalization.
+            </p>
+            <p>
+              <strong>Future Scope:</strong> Real-time Open-Meteo API integration, LSTM time-series forecasting, and multi-day temperature prediction.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Team Credits -->
+    <footer class="poster-footer">
+      <strong>Made By (Manav Rachna University):</strong>
+      <div class="team-credits">
+        <span>1) Badal Sharma (Leader) • 2K25CSUN01259 • Linear Reg.</span>
+        <span>2) Hemant • 2K25CSUN01277 • KNN Reg.</span>
+        <span>3) Lakshay Jain • 2K25CSUN01259 • Decision Tree</span>
+        <span>4) Himanshu • 2K25CSUN01278 • Random Forest</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Poster Charts Script (Pure Vanilla JS Canvas) -->
+  <script>
+    (function () {
+      function drawBarChart(canvasId, title, labels, datasets, maxVal, unit) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const pad = { top: 34, right: 16, bottom: 42, left: 42 };
+        const cW = W - pad.left - pad.right;
+        const cH = H - pad.top - pad.bottom;
+
+        ctx.fillStyle = '#0b2545';
+        ctx.font = 'bold 12px Segoe UI, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(title, W / 2, 18);
+
+        // Grid
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px Segoe UI, Arial, sans-serif';
+        ctx.textAlign = 'right';
+        for (let i = 0; i <= 4; i++) {
+          const y = pad.top + cH - (cH * i) / 4;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(W - pad.right, y);
+          ctx.stroke();
+          ctx.fillText(((maxVal * i) / 4).toFixed(maxVal >= 10 ? 0 : 1), pad.left - 6, y + 3);
+        }
+
+        const slotW = cW / labels.length;
+        const nSeries = datasets.length;
+        const barW = Math.min(36, (slotW * 0.7) / nSeries);
+
+        labels.forEach((lbl, i) => {
+          const groupStart = pad.left + i * slotW + (slotW - barW * nSeries - (nSeries - 1) * 4) / 2;
+          datasets.forEach((ds, sIdx) => {
+            const val = ds.values[i];
+            const bH = (val / maxVal) * cH;
+            const x = groupStart + sIdx * (barW + 4);
+            const y = pad.top + cH - bH;
+
+            ctx.fillStyle = ds.colors ? ds.colors[i] : ds.color;
+            ctx.fillRect(x, y, barW, bH);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 9.5px Segoe UI, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(val + unit, x + barW / 2, y - 4);
+          });
+
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 10px Segoe UI, Arial, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(lbl, pad.left + i * slotW + slotW / 2, pad.top + cH + 16);
+        });
+
+        if (nSeries > 1) {
+          let lx = pad.left;
+          datasets.forEach((ds) => {
+            ctx.fillStyle = ds.color;
+            ctx.fillRect(lx, H - 14, 10, 10);
+            ctx.fillStyle = '#334155';
+            ctx.font = '10px Segoe UI, Arial, sans-serif';
+            ctx.textAlign = 'left';
+            ctx.fillText(ds.label, lx + 14, H - 5);
+            lx += 75;
+          });
+        }
+      }
+
+      drawBarChart(
+        'poster-r2-chart',
+        'R² Score Comparison (%) — Higher is Better',
+        ['Linear', 'KNN ★', 'Dec. Tree', 'Rand. Forest'],
+        [{ values: [49.37, 92.90, 81.22, 81.37], colors: ['#0b74b8', '#0d9488', '#4f46e5', '#7c3aed'] }],
+        105,
+        '%'
+      );
+
+      drawBarChart(
+        'poster-err-chart',
+        'MAE & RMSE Comparison (°C) — Lower is Better',
+        ['Linear', 'KNN ★', 'Dec. Tree', 'Rand. Forest'],
+        [
+          { label: 'MAE (°C)', values: [1.95, 1.53, 1.38, 1.31], color: '#0b74b8' },
+          { label: 'RMSE (°C)', values: [5.24, 1.99, 3.19, 3.18], color: '#f59e0b' }
+        ],
+        6,
+        ''
+      );
+    })();
+  </script>
+</body>
+</html>
